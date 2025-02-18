@@ -7,7 +7,7 @@ OBJ = objPos.o objPosBST.o Test.o
 	$(CC) -c -o $@ $< $(CFLAGS)
 
 Lab4: $(OBJ)
-	$(CC) -o $@ objPosBSTModel.o ${OBJ} $(CFLAGS)
+	$(CC) -o $@ ${OBJ} $(CFLAGS)
 
 test:	testLab4
 testLab4:

@@ -14,9 +14,6 @@ objPosBST::~objPosBST()
     // Invoke delete tree, then set root to NULL
 }
 
-
-
-
 void objPosBST::deleteTree(const TNode* thisNode)
 {
 	// Delete all nodes in the tree
@@ -32,9 +29,6 @@ void objPosBST::deleteTree()
     root = nullptr;
 }
 
-
-
-
 bool objPosBST::isEmptyTree() const
 {
     // Check if tree is empty
@@ -42,32 +36,86 @@ bool objPosBST::isEmptyTree() const
 }
 
 
+bool objPosBST::isLeaf(const objPos &thisPos, const TNode* thisNode) const
+{
+    // Check if thisPos in a Leaf Node.
+    //  Remember, tree nodes are inserted using the Prefix member of objPos
 
-// Public Interface, Implemented
-void objPosBST::printTree() const
+    // Algorithm Suggestion:
+    // 1. if the node is NULL, just return false
+    // 2. Otherwise, compare Prefix of the data of the current node
+    //    against the Prefix of thisPos
+    //      - If not equal, follow the BST search rules
+    //      - If equal, check if the node is a leaf node
+
+    // Remember, leaf nodes do not have children nodes
+}
+
+bool objPosBST::isLeaf(const objPos &thisPos) const
+{
+    return isLeaf(thisPos, root);
+}
+
+
+void objPosBST::printTree(const TNode* thisNode) const  // private recursive
+{
+    // Print the entire tree content using **In-Order Traversal**
+
+    // print in the format of Prefix + Number
+    // e.g.  N30 P25 etc.
+
+    // DO NOT use printObjPos() as it will mess up the game display.
+}
+
+void objPosBST::printTree() const  // public interface
 {    
     if(root == NULL)
     {
         cout << "[Empty]";
         return;
     }
-    printTree(root);  // recursive call on the private helper function
-}
-
-void objPosBST::printTree(const TNode* thisNode) const  // private recursive
-{
-    // Print the entire tree content using **In-Order Traversal**
-
-    // use printObjPos() method in objPos class for formatted print
+    printTree(root);
 }
 
 
-
-
-// Public Interface, Implemented
-bool objPosBST::isInTree(const objPos &thisPos) const
+int objPosBST::getHeight(const TNode* thisNode) const
 {
-    return isInTree(thisPos, root); // recursive call on the private helper function
+    // Tree Height Calculation Algorithm 
+
+    // 1. If thisNode is null, height is zero.
+
+    // 2. Otherwise, recursively invoke getHeight for the left and right subtree, and save
+    //    the returned heights.
+
+    // 3. Compare the two returned heights, and return the larger one.
+}
+
+void objPosBST::printCurrentLevel(const TNode* thisNode, int level) const
+{
+    // Recursive Level-Order Tree-Printing Algorithm 
+    
+    // 1. First check if at leaf node.  If yes, do not print anything
+
+    // 2. Then, check if level is 1.  If yes, print the Prefix field only (specified in manual)
+
+    // 3. Otherwise, invoke recursively printCurrentLevel for left subtree with one less level, then
+    //                                                        right subtree with one less level
+    //    "if I'm not at the level, keep on searching into the left and the right subtrees"
+
+    // You may add other character formatting features to make the tree more readable.
+    // (you will be asked to demo this feature during the lab demo!!)
+}
+
+// Public Interface.
+void objPosBST::printTreeLevel() const
+{
+    // Interface to the Recursive Version of Level-Order Tree-Printing Algorithm 
+
+    // 1. Get the height of the tree
+    // 2. For each level (bounded by height), invoke the recursive tree-printing algorithm.
+
+    // You may add other character formatting features to make the tree more readable.
+    // (you will be asked to demo this feature during the lab demo!!)
 }
 
 bool objPosBST::isInTree(const objPos& thisPos, const TNode* thisNode) const
@@ -83,15 +131,10 @@ bool objPosBST::isInTree(const objPos& thisPos, const TNode* thisNode) const
     //      - If equal, return true
 }
 
-
-
-
-
-
 // Public Interface, Implemented
-void objPosBST::insert(const objPos &thisPos)
+bool objPosBST::isInTree(const objPos &thisPos) const
 {
-    insert(thisPos, root); // recursive call on the private helper function
+    return isInTree(thisPos, root); // recursive call on the private helper function
 }
 
 // insert OR update!!
@@ -108,7 +151,11 @@ void objPosBST::insert(const objPos &thisPos, TNode* &thisNode)
     //   (DO NOT JUST IGNORE.  ADD NUMBERS!!)
 }
 
-
+// Public Interface, Implemented
+void objPosBST::insert(const objPos &thisPos)
+{
+    insert(thisPos, root); // recursive call on the private helper function
+}
 
 
 const TNode* objPosBST::findMin(const TNode* thisNode) const
@@ -119,6 +166,7 @@ const TNode* objPosBST::findMin(const TNode* thisNode) const
 
     // Check Lecture Notes for implementation
 }
+
 
 void objPosBST::remove(const objPos &thisPos, TNode* &thisNode)
 {
@@ -139,33 +187,6 @@ void objPosBST::remove(const objPos &thisPos)
     remove(thisPos, root); // recursive call on the private helper function
 }
 
-
-
-
-bool objPosBST::isLeaf(const objPos &thisPos, const TNode* thisNode) const
-{
-    // Check if thisPos in a Leaf Node.
-    //  Remember, tree nodes are inserted using the Prefix member of objPos
-
-    // Algorithm Suggestion:
-    // 1. if the node is NULL, just return false
-    // 2. Otherwise, compare Prefix of the data of the current node
-    //    against the Prefix of thisPos
-    //      - If not equal, follow the BST search rules
-    //      - If equal, check if the node is a leaf node
-
-    // Remember, leaf nodes do not have children nodes
-}
-
-// Public Interface, Implemented
-bool objPosBST::isLeaf(const objPos &thisPos) const
-{
-    return isLeaf(thisPos, root); // recursive call on the private helper function
-}
-
-
-
-
 bool objPosBST::findGreater(const int numThreshold, const TNode* thisNode) const
 {
     // Determine whether any nodes in the tree has the NUMBER field of objPos data member greater than numThreshold
@@ -183,8 +204,7 @@ bool objPosBST::findGreater(const int numThreshold, const TNode* thisNode) const
     // HINT:  If you do this right, the algorithm is less than 10 lines.
 }
 
-// Public Interface, Implemented
 bool objPosBST::findGreater(const int numThreshold) const
 {
-    return findGreater(numThreshold, root); // recursive call on the private helper function
+    return findGreater(numThreshold, root);
 }

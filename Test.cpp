@@ -1,27 +1,24 @@
 //To Be Modified
 #include "objPos.h"
 #include "objPosBST.h"
-#include "objPosBSTModel.h"
 
 #include <cstdlib>
 #include <ctime>
 
 #define SIZE20 20
 #define SIZE50 50
-#define TOTAL_ASSERT_COUNT 371
-#define TOTAL_TEST_CASES 21
+#define TOTAL_ASSERT_COUNT 214
+#define TOTAL_TEST_CASES 14
 
 #include <iostream>
 using namespace std;
 
 objPosBST *TreeUnderTest;
-objPosBSTModel *TreeModel;
 int successCount;
 int passCount;
 
 void createNewTrees();
 void clearTrees();
-objPos generateRandomPos();
 
 // Test cases
 objPos data20w98[20];
@@ -100,84 +97,6 @@ void testConstructorIsInTreeEmpty() {
 	if(result) passCount++;
 }
 
-// 26 assertion counts
-void testInsert20isInTreewithModel()
-{
-	bool result = true;
-
-	cout << "TEST: testInsert20isInTreewithModel" << endl;
-	bool expected, actual;
-	objPos tempPos;
-	createNewTrees();
-
-	for(int i = 0; i < SIZE20; i++)
-	{
-		tempPos = generateRandomPos();
-		TreeUnderTest->insert(tempPos);
-		TreeModel->insert(tempPos);
-	}
-
-	if(verboseMode)
-	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
-		cout << "Tree Under Test:" << endl;
-		TreeUnderTest->printTree();		
-	}
-	
-	objPos target(0, 0, 0, 'a', 'a');  // dummy
-	for(int i = 0; i < 26; i++)
-	{
-		tempPos.setPF(i + 'a');
-		actual = TreeUnderTest->isInTree(target);
-		expected = TreeModel->isInTree(target);
-
-		result = result & assert_equal(expected, actual);
-	}
-			
-	clearTrees();
-	if(result) passCount++;
-}
-
-// 26 assertion counts
-void testInsert50isInTreewithModel()
-{
-	bool result = true;
-
-	cout << "TEST: testInsert50isInTreewithModel" << endl;
-	bool expected, actual;
-	objPos tempPos;
-	createNewTrees();
-
-	for(int i = 0; i < SIZE50; i++)
-	{
-		tempPos = generateRandomPos();
-		TreeUnderTest->insert(tempPos);
-		TreeModel->insert(tempPos);
-	}
-
-	if(verboseMode)
-	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
-		cout << "Tree Under Test:" << endl;
-		TreeUnderTest->printTree();		
-	}
-	
-	objPos target(0, 0, 0, 'a', 'a');  // dummy
-	for(int i = 0; i < 26; i++)
-	{
-		tempPos.setPF(i + 'a');
-		actual = TreeUnderTest->isInTree(target);
-		expected = TreeModel->isInTree(target);
-
-		result = result & assert_equal(expected, actual);
-	}
-			
-	clearTrees();
-	if(result) passCount++;
-}
-
 
 
 /////////////////////////////////////
@@ -188,87 +107,6 @@ void testInsert50isInTreewithModel()
 
 // Required Methods:
 // insert(), isLeaf(), printTree()
-
-
-// 26 assertion counts  (a - z)
-void testInsert20IsLeafCheckwithModel() {
-
-	bool result = true;
-
-	cout << "TEST: testInsert20IsLeafCheckwithModel" << endl;
-	bool expected, actual;
-	objPos tempPos;
-	createNewTrees();
-
-	for(int i = 0; i < SIZE20; i++)
-	{
-		tempPos = generateRandomPos();
-		TreeUnderTest->insert(tempPos);
-		TreeModel->insert(tempPos);
-	}
-
-	if(verboseMode)
-	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
-		cout << "Tree Under Test:" << endl;
-		TreeUnderTest->printTree();		
-	}
-	
-	objPos target(0, 0, 0, 'a', 'a');  // dummy
-	for(int i = 0; i < 26; i++)
-	{
-		tempPos.setPF(i + 'a');
-		actual = TreeUnderTest->isLeaf(target);
-		expected = TreeModel->isLeaf(target);
-
-		result = result & assert_equal(expected, actual);
-	}
-			
-	clearTrees();
-	if(result) passCount++;
-}
-
-
-// 26 assertion counts  (a - z)
-void testInsert50IsLeafCheckwithModel() {
-
-	bool result = true;
-
-	cout << "TEST: testInsert50IsLeafCheckwithModel" << endl;
-	bool expected, actual;
-	objPos tempPos;
-	createNewTrees();
-
-	for(int i = 0; i < SIZE50; i++)
-	{
-		tempPos = generateRandomPos();
-		TreeUnderTest->insert(tempPos);
-		TreeModel->insert(tempPos);
-	}
-
-	if(verboseMode)
-	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
-		cout << "Tree Under Test:" << endl;
-		TreeUnderTest->printTree();		
-	}
-	
-	objPos target(0, 0, 0, 'a', 'a');  // dummy
-	for(int i = 0; i < 26; i++)
-	{
-		tempPos.setPF(i + 'a');
-		actual = TreeUnderTest->isLeaf(target);
-		expected = TreeModel->isLeaf(target);
-
-		result = result & assert_equal(expected, actual);
-	}
-			
-	clearTrees();
-	if(result) passCount++;
-}
-
 
 // 26 assertion counts  (a - z)
 void testInsert20IsLeafCheckPrintTreeCase1() {
@@ -286,8 +124,6 @@ void testInsert20IsLeafCheckPrintTreeCase1() {
 
 	if(verboseMode)
 	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
 		cout << "Tree Under Test:" << endl;
 		TreeUnderTest->printTree();			
 	}
@@ -323,8 +159,6 @@ void testInsert20IsLeafCheckPrintTreeCase2() {
 
 	if(verboseMode)
 	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
 		cout << "Tree Under Test:" << endl;
 		TreeUnderTest->printTree();		
 	}
@@ -343,8 +177,6 @@ void testInsert20IsLeafCheckPrintTreeCase2() {
 	if(result) passCount++;
 }
 
-
-
 // 26 assertion counts  (a - z)
 void testInsert50IsLeafCheckPrintTreeCase1() {
 
@@ -361,8 +193,6 @@ void testInsert50IsLeafCheckPrintTreeCase1() {
 
 	if(verboseMode)
 	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
 		cout << "Tree Under Test:" << endl;
 		TreeUnderTest->printTree();		
 	}
@@ -397,8 +227,6 @@ void testInsert50IsLeafCheckPrintTreeCase2() {
 	
 	if(verboseMode)
 	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
 		cout << "Tree Under Test:" << endl;
 		TreeUnderTest->printTree();		
 	}
@@ -419,8 +247,6 @@ void testInsert50IsLeafCheckPrintTreeCase2() {
 
 
 
-
-
 /////////////////////////////////////
 /////////////////////////////////////
 ////////   REMOVE TESTERS   /////////
@@ -429,98 +255,6 @@ void testInsert50IsLeafCheckPrintTreeCase2() {
 
 // Required Methods:
 // remove(), isInTree()
-
-// 26 assertion counts  (a - z)
-void testInsert20Remove10IsInTreeCheckwithModel()
-{
-	bool result = true;
-
-	cout << "TEST: testInsert20Remove10IsInTreeCheckwithModel" << endl;
-	bool expected, actual;
-	objPos tempPos;
-	createNewTrees();
-
-	for(int i = 0; i < SIZE20; i++)
-	{
-		tempPos = generateRandomPos();
-		TreeUnderTest->insert(tempPos);
-		TreeModel->insert(tempPos);
-	}
-
-	if(verboseMode)
-	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
-		cout << "Tree Under Test:" << endl;
-		TreeUnderTest->printTree();			
-	}
-	
-	for(int i = 0; i < (SIZE20 / 2); i++)
-	{
-		tempPos = generateRandomPos();
-		TreeUnderTest->remove(tempPos);
-		TreeModel->remove(tempPos);
-	}
-	
-	for(int i = 0; i < 26; i++)
-	{
-		tempPos.setPF(i + 'a');
-		actual = TreeUnderTest->isInTree(tempPos);
-		expected = TreeModel->isInTree(tempPos);
-
-		result = result & assert_equal(expected, actual);
-	}
-			
-	clearTrees();
-	if(result) passCount++;
-}
-
-
-// 26 assertion counts  (a - z)
-void testInsert50Remove25IsInTreeCheckwithModel()
-{
-	bool result = true;
-
-	cout << "TEST: testInsert50Remove25IsInTreeCheckwithModel" << endl;
-	bool expected, actual;
-	objPos tempPos;
-	createNewTrees();
-
-	for(int i = 0; i < (SIZE50 / 2); i++)
-	{
-		tempPos = generateRandomPos();
-		TreeUnderTest->insert(tempPos);
-		TreeModel->insert(tempPos);
-	}
-
-	if(verboseMode)
-	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
-		cout << "Tree Under Test:" << endl;
-		TreeUnderTest->printTree();			
-	}
-	
-	for(int i = 0; i < 25; i++)
-	{
-		tempPos = generateRandomPos();
-		TreeUnderTest->remove(tempPos);
-		TreeModel->remove(tempPos);
-	}
-	
-	for(int i = 0; i < 26; i++)
-	{
-		tempPos.setPF(i + 'a');
-		actual = TreeUnderTest->isInTree(tempPos);
-		expected = TreeModel->isInTree(tempPos);
-
-		result = result & assert_equal(expected, actual);
-	}
-			
-	clearTrees();
-	if(result) passCount++;
-}
-
 
 // 26 assertion counts  (a - z)
 #define REMOVECOUNT1 3
@@ -539,8 +273,6 @@ void testInsert20Remove3IsInTreeCheckPrintTreeCase1() {
 
 	if(verboseMode)
 	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
 		cout << "Tree Under Test:" << endl;
 		TreeUnderTest->printTree();			
 	}
@@ -586,8 +318,6 @@ void testInsert20Remove5IsInTreeCheckPrintTreeCase2() {
 
 	if(verboseMode)
 	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
 		cout << "Tree Under Test:" << endl;
 		TreeUnderTest->printTree();			
 	}
@@ -633,8 +363,6 @@ void testInsert50Remove8IsInTreeCheckPrintTreeCase1() {
 
 	if(verboseMode)
 	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
 		cout << "Tree Under Test:" << endl;
 		TreeUnderTest->printTree();			
 	}
@@ -679,8 +407,6 @@ void testInsert50Remove10IsInTreeCheckPrintTreeCase2() {
 
 	if(verboseMode)
 	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
 		cout << "Tree Under Test:" << endl;
 		TreeUnderTest->printTree();			
 	}
@@ -738,8 +464,6 @@ void testInsert20w98FindGreaterCheckPrintTree() {
 
 	if(verboseMode)
 	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
 		cout << "Tree Under Test:" << endl;
 		TreeUnderTest->printTree();			
 	}
@@ -770,8 +494,6 @@ void testInsert20wo98FindGreaterCheckPrintTree() {
 
 	if(verboseMode)
 	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
 		cout << "Tree Under Test:" << endl;
 		TreeUnderTest->printTree();			
 	}
@@ -802,8 +524,6 @@ void testInsert50w98FindGreaterCheckPrintTree() {
 
 	if(verboseMode)
 	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
 		cout << "Tree Under Test:" << endl;
 		TreeUnderTest->printTree();			
 	}
@@ -835,8 +555,6 @@ void testInsert50wo98FindGreaterCheckPrintTree() {
 
 	if(verboseMode)
 	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
 		cout << "Tree Under Test:" << endl;
 		TreeUnderTest->printTree();			
 	}
@@ -851,38 +569,42 @@ void testInsert50wo98FindGreaterCheckPrintTree() {
 }
 
 
-// 1 assertion call
-void testInsert100FindGreaterThen98CheckwithModel() {
+/////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////
+/////////////   Print Tree Leveled Order (Demo Only)   //////////////
+/////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////
+
+
+void testPrintTreeLevelCase1() {
 
 	bool result = true;
 
-	cout << "TEST: testInsert100FindGreaterThen98CheckwithModel" << endl;
-	bool expected, actual;
-	objPos tempPos;
+	cout << "Demo: Print Tree Leveled Order Case 1" << endl;	
 	createNewTrees();
 
-	for(int i = 0; i < 100; i++)
+	for(int i = 0; i < SIZE20; i++)
 	{
-		tempPos = generateRandomPos();
-		TreeUnderTest->insert(tempPos);
-		TreeModel->insert(tempPos);
+		TreeUnderTest->insert(data20w98[i]);			
 	}
 
-	if(verboseMode)
+	TreeUnderTest->printTreeLevel();
+}
+
+
+void testPrintTreeLevelCase2() {
+
+	bool result = true;
+
+	cout << "Demo: Print Tree Leveled Order Case 2" << endl;	
+	createNewTrees();
+
+	for(int i = 0; i < SIZE20; i++)
 	{
-		cout << "Tree Model:" << endl;
-		TreeModel->printTree();
-		cout << "Tree Under Test:" << endl;
-		TreeUnderTest->printTree();			
+		TreeUnderTest->insert(data20wo98[i]);			
 	}
 
-	actual = TreeUnderTest->findGreater(THRESHOLD);
-	expected = TreeModel->findGreater(THRESHOLD);
-
-	result = result & assert_equal(expected, actual);
-				
-	clearTrees();
-	if(result) passCount++;
+	TreeUnderTest->printTreeLevel();
 }
 
 
@@ -906,18 +628,12 @@ bool runAllTests(int argc, char const *argv[]) {
 	cout << "[TREE TESTER STARTED]" << endl;
     testConstructorIsEmpty();  //1
 	testConstructorIsInTreeEmpty();  //1
-	testInsert20isInTreewithModel(); // 26
-	testInsert50isInTreewithModel(); // 26
-
-	testInsert20IsLeafCheckwithModel();       // Random 20 Elements Test against Model  // 26
-	testInsert50IsLeafCheckwithModel();       // Random 50 Elements Test against Model  // 26
-	testInsert20IsLeafCheckPrintTreeCase1();  // 20 w 98	// 26
+	
+	testInsert20IsLeafCheckPrintTreeCase1();  // 20 w 98	// 26	
 	testInsert20IsLeafCheckPrintTreeCase2();  // 20 wo 98	// 26	
 	testInsert50IsLeafCheckPrintTreeCase1();  // 50 w 98	// 26
 	testInsert50IsLeafCheckPrintTreeCase2();  // 50 wo 98	// 26
-	
-	testInsert20Remove10IsInTreeCheckwithModel();   // 26
-	testInsert50Remove25IsInTreeCheckwithModel();   // 26
+
 	testInsert20Remove3IsInTreeCheckPrintTreeCase1();  // 20 w 98	// 26
 	testInsert20Remove5IsInTreeCheckPrintTreeCase2();  // 20 wo 98	// 26
 	testInsert50Remove8IsInTreeCheckPrintTreeCase1();  // 50 w 98	// 26
@@ -927,7 +643,10 @@ bool runAllTests(int argc, char const *argv[]) {
 	testInsert20wo98FindGreaterCheckPrintTree();  // 20 wo 98	// 1
 	testInsert50w98FindGreaterCheckPrintTree();   // 50 w 98	// 1
 	testInsert50wo98FindGreaterCheckPrintTree();  // 50 wo 98	// 1
-	testInsert100FindGreaterThen98CheckwithModel();	  // 1
+
+	testPrintTreeLevelCase1();  // 20 w 98 // Demo Only
+	testPrintTreeLevelCase2();  // 20 wo 98	// Demo Only
+
 	cout << "[TREE TESTER ENDED]" << endl << endl;
 
 	if(successCount != TOTAL_ASSERT_COUNT) 
@@ -953,16 +672,13 @@ int main(int argc, char const *argv[]) {
 void clearTrees()
 {
 	delete TreeUnderTest;
-	delete TreeModel;
-	TreeUnderTest = NULL;
-	TreeModel = NULL;	
+	TreeUnderTest = NULL;	
 }
 
 void createNewTrees()
 {
-	if(TreeUnderTest != NULL || TreeModel != NULL) clearTrees();
+	if(TreeUnderTest != NULL) clearTrees();
 	TreeUnderTest = new objPosBST();
-	TreeModel = new objPosBSTModel();
 }
 
 
@@ -1006,20 +722,7 @@ bool assert_equal(bool a, bool b)
 	return result;
 }
 
-objPos generateRandomPos()
-{
-	objPos tempPos;
-	int randCandidate;
-    
-	tempPos.setX(rand() % 100);
-	tempPos.setY(rand() % 100);        
-    randCandidate = rand() % 26 + 'A';  
-    if(rand() % 2) randCandidate += 32; 
-    tempPos.setPF((char)randCandidate); 
-    tempPos.setNum(rand() % 100);   
 
-	return tempPos;
-}
 
 void createData20w98()
 {

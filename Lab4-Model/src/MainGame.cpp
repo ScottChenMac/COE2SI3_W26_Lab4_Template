@@ -36,6 +36,8 @@ int main(int argc, char* argv[])
     myDrawer = new ScreenDrawer(myGM, myBin); // Create Screen Drawer Module on the heap
     
     myBin->generateItem();
+
+    cout << "here";
     
 
     //////////////////////////////

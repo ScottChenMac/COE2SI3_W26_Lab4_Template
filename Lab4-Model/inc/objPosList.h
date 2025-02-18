@@ -4,7 +4,7 @@
 
 #include "objPos.h"
 
-class objPos;  // forward declaration
+class objPos;  // forward declaration to prevent circular dependencies
 
 class objPosList
 {
@@ -12,7 +12,7 @@ class objPosList
         virtual ~objPosList(){}
 
         virtual int getSize() = 0;
-        virtual int isEmpty() = 0;
+        virtual bool isEmpty() = 0;
 
         virtual void insertHead(const objPos &thisPos) = 0;
         virtual void insertTail(const objPos &thisPos) = 0;
