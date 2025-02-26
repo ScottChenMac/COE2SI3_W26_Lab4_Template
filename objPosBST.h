@@ -30,7 +30,7 @@ class objPosBST
         void deleteTree(const TNode* thisNode);                
         void printTree(const TNode* thisNode) const;    
         int getHeight(const TNode* thisNode) const;    //N
-        void printCurrentLevel(const TNode* thisNode, int level) const; //N
+        void printCurrentLevel(const TNode* thisNode, const int level) const; //N
         bool isInTree(const objPos& thisPos, const TNode* thisNode) const;
         void insert(const objPos &thisPos, TNode* &thisNode);
         void remove(const objPos &thisPos, TNode* &thisNode);

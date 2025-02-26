@@ -90,7 +90,7 @@ int objPosBST::getHeight(const TNode* thisNode) const
     // 3. Compare the two returned heights, and return the larger one.
 }
 
-void objPosBST::printCurrentLevel(const TNode* thisNode, int level) const
+void objPosBST::printCurrentLevel(const TNode* thisNode, const int level) const
 {
     // Recursive Level-Order Tree-Printing Algorithm 
     
